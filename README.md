@@ -25,11 +25,11 @@ Tools that can't sign in (scripts, automation tools, agent frameworks, the Claud
 
 | Tool | What it does |
 | --- | --- |
-| `get_facks` | A video's facks: claim, time, speaker, rating, sources. Free with any account. |
-| `search_facked_videos` | Find videos Fack'd has checked, by speaker, show or topic. |
-| `fack_video` | Fack a new video with a Fack'd Pro account. Quotes the checking time first and starts only after you agree. |
-| `fack_status` | How your facks are going. |
-| `my_hours` | Your plan and the hours of checking you have left. |
+| `get_video_fact_checks` | A video's facks: claim, time, speaker, rating, sources. Free with any account. |
+| `search_fact_checked_videos` | Find videos Fack'd has checked, by speaker, show or topic. |
+| `start_video_fact_check` | Fack a new video with a Fack'd Pro account. Quotes the checking time first and starts only after you agree. |
+| `get_fact_check_progress` | How your facks are going. |
+| `get_plan_and_hours_left` | Your plan and the hours of checking you have left. |
 
 Connected apps can't change your account, plan or billing. Disconnect them in Settings on fackd.com any time.
 
