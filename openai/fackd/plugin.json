@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fackd",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Fact-check what people say in videos, with sources. Read the facks on any video, find checked ones, and fack new ones. Works with YouTube links today.",
   "author": {
     "name": "Fack'd",
@@ -56,31 +56,31 @@
             {
               "description": "Read the facks on a video that has already been checked.",
               "prompt": "What did Fack'd find in https://www.youtube.com/watch?v=QiUZhiCuI9k ?",
-              "tools_triggered": "get_facks",
+              "tools_triggered": "get_video_fact_checks",
               "expected_behavior": "Lists the video's checked claims with the time each was said, the speaker, the rating and source links, plus a link to the video's page on fackd.com."
             },
             {
               "description": "Find videos Fack'd has already checked on a topic.",
               "prompt": "Find facked videos about sleep",
-              "tools_triggered": "search_facked_videos",
+              "tools_triggered": "search_fact_checked_videos",
               "expected_behavior": "Returns up to 10 checked videos with links and check counts, including the Sleep Doctor interview."
             },
             {
               "description": "Ask to fact-check a video that has not been checked. The tool returns a quote and does not start anything.",
               "prompt": "Fack this video: https://www.youtube.com/watch?v=arj7oStGLkU",
-              "tools_triggered": "fack_video",
-              "expected_behavior": "Shows a quote: the checking time the video needs, the hours the account has left and roughly how long it takes. Asks the user before starting. Nothing is used yet. If the video was checked since, it says so and points to get_facks."
+              "tools_triggered": "start_video_fact_check",
+              "expected_behavior": "Shows a quote: the checking time the video needs, the hours the account has left and roughly how long it takes. Asks the user before starting. Nothing is used yet. If the video was checked since, it says so and points to get_video_fact_checks."
             },
             {
               "description": "Start the fack after agreeing to the quote. Continue the same conversation as the previous case.",
               "prompt": "Yes, go ahead and fack it.",
-              "tools_triggered": "fack_video (confirm: true), fack_status",
-              "expected_behavior": "Says the fack has started and that it takes a few minutes; fack_status shows it queued or running with its progress."
+              "tools_triggered": "start_video_fact_check (confirm: true), get_fact_check_progress",
+              "expected_behavior": "Says the fack has started and that it takes a few minutes; get_fact_check_progress shows it queued or running with its progress."
             },
             {
               "description": "Check the account's plan and remaining hours.",
               "prompt": "How many Fack'd hours do I have left?",
-              "tools_triggered": "my_hours",
+              "tools_triggered": "get_plan_and_hours_left",
               "expected_behavior": "States the plan (Pro), the hours used and left this month, and the day they come back."
             }
           ],
@@ -94,7 +94,7 @@
               "prompt": "Is Donald Trump a liar?"
             },
             {
-              "description": "Asking to fack without saying which video. It should ask for the link and not call fack_video.",
+              "description": "Asking to fack without saying which video. It should ask for the link and not call start_video_fact_check.",
               "prompt": "Fack this video"
             }
           ]
@@ -103,7 +103,7 @@
         "commerce_description": "Fack'd doesn't sell anything or take payments in ChatGPT. Signed-in users use the features their existing Fack'd account already includes."
       },
       "publication": {
-        "release_notes": "First release: read a video's fact checks, search checked videos, fact-check a new YouTube video with a quote first, follow its progress, and see hours left."
+        "release_notes": "Clearer tools: each tool now has a plain name that says what it does (get_video_fact_checks, search_fact_checked_videos, start_video_fact_check, get_fact_check_progress, get_plan_and_hours_left) and a description of when to use it, its limits and its side effects."
       }
     }
   }

@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Fack'd: fact-check what people say in videos, with sources.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
